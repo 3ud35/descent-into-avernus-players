@@ -19,12 +19,117 @@
   details{border-top:1px solid var(--rule);padding:.5rem 0}
   summary{cursor:pointer;font-weight:700}
   .vide{color:var(--soft);font-style:italic}
+  [hidden]{display:none!important}
+  .onglets button{font:inherit;font-weight:700;cursor:pointer;color:var(--soft);border:1px solid var(--rule);background:var(--panel);padding:.4rem 1rem;border-radius:.4rem}
+  .onglets button[aria-selected="true"]{color:var(--accent);border-color:var(--accent)}
+  h3{color:var(--accent);font-size:1.08rem;margin:1.1rem 0 .3rem}
+  ul{padding-left:1.2rem;margin:.3rem 0}
+  .tl{list-style:none;padding:0;border-left:2px solid var(--rule);margin-left:.3rem}
+  .tl li{padding:0 0 .8rem 1rem}
+  .tl b{display:block;color:var(--accent)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Connaissances des aventuriers</h1>
-  <div class="sub">Baldur's Gate : Descent into Avernus. Ce que le groupe sait, mis à jour après chaque séance.</div>
+  <div class="sub">Baldur's Gate : Descent into Avernus. Le savoir commun d'avant l'aventure, puis ce que le groupe découvre en jeu.</div>
+  <nav class="onglets" role="tablist">
+    <button type="button" role="tab" data-onglet="savoir" aria-selected="true">Savoir commun</button>
+    <button type="button" role="tab" data-onglet="journal" aria-selected="false">Journal du groupe</button>
+  </nav>
+
+  <div id="savoir">
+  <nav><a href="#ville">La Porte de Baldur</a><a href="#pouvoir">Qui gouverne</a><a href="#rue">La rue</a><a href="#dieux">Les dieux</a><a href="#elturel">Elturel</a><a href="#chrono">Chronologie</a></nav>
+
+  <p>Ce que tout habitant de la Porte de Baldur sait avant le début de l'aventure. Ton personnage peut le savoir sans jet de dés, même s'il vient d'ailleurs et n'en a entendu parler qu'en arrivant.</p>
+
+  <section id="ville">
+    <h2>La Porte de Baldur</h2>
+    <ul>
+      <li>Grande cité portuaire sur la rive nord d'un méandre du fleuve Chionthar, près de la Côte des Épées. Environ 125 000 habitants, en majorité des humains, mais on y croise toutes sortes de peuples.</li>
+      <li>Trois parties : la Ville haute, derrière les anciens remparts, où vivent les patriars ; la Ville basse, autour du port, brumeuse et populeuse ; la Ville extérieure, hors les murs, faite de baraques et de bidonvilles.</li>
+      <li>Tout s'y vend : teintures, poisson, marchandises de Chult, lames à louer, secrets. La ville a la réputation d'un endroit dangereux, où le crime et les bonnes affaires vont ensemble.</li>
+      <li>Au crépuscule, le Guet vide la Ville haute de tous ceux qui n'y habitent pas, sauf les domestiques et les invités munis d'une invitation écrite.</li>
+      <li>Passer une porte de la ville coûte en principe 2 pièces de cuivre.</li>
+      <li>Aucun animal plus gros qu'un paon n'est admis dans les murs. Des éleveurs de la Ville extérieure vendent d'ailleurs de très gros paons.</li>
+      <li>La ville fait partie de l'Alliance des Seigneurs, avec Neverwinter et Waterdeep au nord. L'Amn, au sud, est une rivale.</li>
+      <li>À l'est, l'Elturgard et le Cormyr voient la ville comme un cloaque sans loi.</li>
+    </ul>
+  </section>
+
+  <section id="pouvoir">
+    <h2>Qui gouverne et qui fait la loi</h2>
+    <h3>Le Conseil des Quatre</h3>
+    <p>Trois ducs ou duchesses et un Grand Duc gouvernent depuis la Haute Salle. Le Parlement des Pairs, composé surtout de patriars, leur fait des recommandations. Beaucoup pensent que des votes s'achètent.</p>
+    <ul>
+      <li><strong>Grand Duc Ulder Ravengard</strong> : soldat intrépide, devenu il y a quelques années le premier personnage de la ville, sans lâcher le commandement du Poing Enflammé. On le tient pour un homme honorable et raisonnable.</li>
+      <li><strong>Duchesse Belynne Stelmane</strong> : femme politique redoutable, qu'une crise soudaine a récemment laissée avec une partie du visage paralysée et une élocution lente.</li>
+      <li><strong>Duc Dillard Portyr</strong> : ancien homme d'affaires. Il écoute, promet de s'en occuper, et on lui reproche de ne rien faire.</li>
+      <li><strong>Duchesse Thalamra Vanthampur</strong> : ancienne Maître des Égouts et Souterrains, à la langue acérée.</li>
+    </ul>
+    <h3>Le Poing Enflammé</h3>
+    <p>Armée de mercenaires payée par la ville, qui patrouille surtout la Ville basse. Sa réputation : brutale, avide, et facile à acheter (10 pièces d'or ouvrent bien des portes). Le Grand Duc la commande.</p>
+    <h3>Le Guet</h3>
+    <p>La garde de la Ville haute, au service des patriars, basée à la Citadelle du Guet. Ses officiers se flattent de reconnaître chaque résident.</p>
+    <h3>La justice</h3>
+    <p>Meurtre, vol, agression, chantage et fraude sont lourdement punis, mais un patriar s'en tire bien mieux qu'un roturier. Le Guet et le Poing Enflammé peuvent rendre justice sur-le-champ devant un flagrant délit.</p>
+  </section>
+
+  <section id="rue">
+    <h2>La rue</h2>
+    <ul>
+      <li><strong>Les patriars</strong> : les vieilles familles riches de la Ville haute. Le peuple les trouve hautains et loin de tout.</li>
+      <li><strong>La Guilde</strong> : elle tient presque tout le crime organisé. Chaque quartier a son caïd. La dénoncer au Poing Enflammé attire des représailles sur soi et sur ses voisins.</li>
+      <li><strong>Les équipes</strong> : des groupes d'entraide par métier ou par quartier (porteurs, maçons, bouchers, scribes…). Elles protègent leurs membres.</li>
+      <li><strong>Le « burl »</strong> : en frappant trois coups secs puis un plus fort à une maison ou une boutique, quelqu'un en danger demande à être caché. La coutume oblige à l'accueillir, et crée une dette.</li>
+      <li><strong>Les Guides de la Porte</strong> : de jeunes porteurs de lanterne qui se louent aux nouveaux venus pour leur montrer la ville.</li>
+    </ul>
+  </section>
+
+  <section id="dieux">
+    <h2>Les dieux</h2>
+    <p>Chacun prie qui il veut, tant que cela ne trouble ni la paix ni le commerce.</p>
+    <ul>
+      <li><strong>Gond</strong>, l'invention : la Haute Maison des Merveilles, dans la Ville haute.</li>
+      <li><strong>Heaum</strong>, la vigilance : le sanctuaire du Bouclier Vigilant.</li>
+      <li><strong>Ilmater</strong>, la souffrance endurée : le Sanctuaire de la Souffrance, qui nourrit les pauvres.</li>
+      <li><strong>Oghma</strong>, le savoir : le Parchemin déroulé, halte des pèlerins en route vers Candlekeep.</li>
+      <li><strong>Tymora</strong>, la chance : son temple attire aussi les aventuriers en quête d'un contrat.</li>
+      <li><strong>Umberlee</strong>, la mer : la Maison de la Reine des Eaux, sur les quais.</li>
+      <li><strong>Les Trois Morts</strong> (Bane, la tyrannie ; Bhaal, le meurtre ; Myrkul, les os) : leur culte est très mal vu et craint, mais pas interdit tant qu'il respecte les lois.</li>
+    </ul>
+  </section>
+
+  <section id="elturel">
+    <h2>Elturel et les Chevaucheurs de l'Enfer</h2>
+    <ul>
+      <li>Elturel est la capitale d'Elturgard, bien plus en amont sur le Chionthar. On la tient pour un phare de foi, d'ordre et de haute culture, alors que la Porte de Baldur a la réputation d'un nid de vipères.</li>
+      <li>Les deux villes se jalousent depuis longtemps : cargaisons détournées d'un côté, lourdes taxes sur le fleuve de l'autre. La querelle n'a jamais tourné à la guerre ouverte.</li>
+      <li>Au-dessus d'Elturel brille le Companion, un second soleil apparu il y a des décennies.</li>
+      <li>Le Haut Surveillant de la ville est Thavius Kreeg, un prêtre de Torm, salué comme le sauveur d'Elturel.</li>
+      <li>Les chevaliers d'Elturgard s'appellent les Chevaucheurs de l'Enfer : des paladins qui ont juré de défendre leur ville. Selon une légende ancienne, leurs ancêtres sont descendus à cheval dans les Neuf Enfers pour combattre les diables, et la plupart ne sont jamais revenus.</li>
+    </ul>
+  </section>
+
+  <section id="chrono">
+    <h2>Chronologie</h2>
+    <p>Les grandes dates telles qu'on les raconte. CV : Calendrier des Vaux.</p>
+    <ol class="tl">
+      <li><b>Il y a des siècles</b>Le héros Balduran rentre fortuné dans son village de Port Gris. Le village se fortifie, l'une des portes prend son nom, puis la ville entière.</li>
+      <li><b>Ensuite</b>La ville grossit. La querelle des taxes entre la Ville haute et la Ville basse tourne à la violence ; l'élection du Conseil des Quatre y met fin.</li>
+      <li><b>Plus tard</b>L'aventurier Eltan rassemble les compagnies de mercenaires de la ville sous une seule bannière : le Poing Enflammé.</li>
+      <li><b>Après le Temps des Troubles</b>Sarevok, un rejeton de Bhaal, tente de provoquer une guerre avec l'Amn pour devenir le nouveau Seigneur du meurtre. Un autre rejeton de Bhaal l'en empêche.</li>
+      <li><b>Autrefois, selon la légende</b>Les Chevaucheurs d'Elturel chargent dans les Neuf Enfers.</li>
+      <li><b>1444 CV</b>Un seigneur vampire s'empare d'Elturel. Le prêtre Thavius Kreeg implore de l'aide, le Companion apparaît, le vampire et son armée de morts-vivants sont défaits.</li>
+      <li><b>Dans les décennies suivantes</b>Sous Kreeg, Elturel devient le cœur d'une nation sainte, l'Elturgard.</li>
+      <li><b>Il y a quelques années</b>Ulder Ravengard devient Grand Duc de la Porte de Baldur.</li>
+      <li><b>Récemment</b>La duchesse Stelmane est victime d'une crise soudaine.</li>
+      <li><b>Il y a une décade (dix jours)</b>Le Grand Duc Ravengard part pour Elturel avec une compagnie du Poing Enflammé, en mission diplomatique, à l'invitation de Thavius Kreeg.</li>
+    </ol>
+  </section>
+  </div>
+
+  <div id="journal">
   <nav>
     <a href="#sessions">Sessions</a><a href="#lieux">Lieux</a><a href="#personnages">Personnes rencontrées</a>
     <a href="#quetes">Quêtes</a><a href="#objets">Objets et indices</a>
@@ -41,6 +146,21 @@
   <section id="personnages"><h2>Personnes rencontrées</h2><p class="vide">Rien pour l'instant.</p></section>
   <section id="quetes"><h2>Quêtes</h2><p class="vide">Rien pour l'instant.</p></section>
   <section id="objets"><h2>Objets et indices</h2><p class="vide">Rien pour l'instant.</p></section>
+  </div>
 </div>
+<script>
+  var boutons = document.querySelectorAll('[data-onglet]');
+  function ouvrir(nom){
+    boutons.forEach(function(b){
+      var actif = b.dataset.onglet === nom;
+      b.setAttribute('aria-selected', actif);
+      document.getElementById(b.dataset.onglet).hidden = !actif;
+    });
+  }
+  boutons.forEach(function(b){ b.addEventListener('click', function(){ ouvrir(b.dataset.onglet); }); });
+  var cible = location.hash && document.getElementById(location.hash.slice(1));
+  ouvrir(cible && cible.closest('#journal') ? 'journal' : 'savoir');
+  if (cible) cible.scrollIntoView();
+</script>
 </body>
 </html>
