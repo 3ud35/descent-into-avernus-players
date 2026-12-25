@@ -20,6 +20,9 @@
   summary{cursor:pointer;font-weight:700}
   .vide{color:var(--soft);font-style:italic}
   [hidden]{display:none!important}
+  .aujourdhui{text-align:center;font-size:1.15rem;border:2px solid var(--accent);background:var(--panel);border-radius:.5rem;padding:.5rem;margin:0 auto 1.2rem;max-width:24rem}
+  .aujourdhui b,.tl li.present b{color:var(--accent)}
+  .tl li.present{border:2px solid var(--accent);border-radius:.4rem;padding:.4rem 1rem}
   .onglets button{font:inherit;font-weight:700;cursor:pointer;color:var(--soft);border:1px solid var(--rule);background:var(--panel);padding:.4rem 1rem;border-radius:.4rem}
   .onglets button[aria-selected="true"]{color:var(--accent);border-color:var(--accent)}
   h3{color:var(--accent);font-size:1.08rem;margin:1.1rem 0 .3rem}
@@ -35,6 +38,8 @@
 <div class="wrap">
   <h1>Connaissances des aventuriers</h1>
   <div class="sub">Baldur's Gate : Descent into Avernus. Le savoir commun d'avant l'aventure, puis ce que le groupe découvre en jeu.</div>
+  <p class="aujourdhui">Date en jeu : <b>1er Eleint 1492 CV</b></p>
+
   <nav class="onglets" role="tablist">
     <button type="button" role="tab" data-onglet="savoir" aria-selected="true">Savoir commun</button>
     <button type="button" role="tab" data-onglet="journal" aria-selected="false">Journal du groupe</button>
@@ -119,13 +124,14 @@
     <ol class="tl">
       <li><b>Il y a des siècles</b>Le héros Balduran rentre fortuné dans son village de Port Gris. Le village se fortifie, l'une des portes prend son nom, puis la ville entière. <i>Source : les histoires qu'on raconte à tous les enfants de la ville.</i></li>
       <li><b>Ensuite</b>La ville grossit. La querelle des taxes entre la Ville haute et la Ville basse tourne à la violence ; l'élection du Conseil des Quatre y met fin. <i>Source : les registres de la Haute Salle.</i></li>
-      <li><b>Plus tard</b>L'aventurier Eltan rassemble les compagnies de mercenaires de la ville sous une seule bannière : le Poing Enflammé. <i>Source : la tradition du Poing Enflammé.</i></li>
+      <li><b>Vers 1340 CV</b>L'aventurier Eltan rassemble les compagnies de mercenaires de la ville sous une seule bannière : le Poing Enflammé. <i>Source : la tradition du Poing Enflammé.</i></li>
       <li><b>1354 CV, selon la légende</b>Les Chevaucheurs d'Elturel chargent dans les Neuf Enfers. <i>Source : la légende qui donne leur nom aux Chevaucheurs.</i></li>
-      <li><b>Après le Temps des Troubles</b>Sarevok, un rejeton de Bhaal, tente de provoquer une guerre avec l'Amn pour devenir le nouveau Seigneur du meurtre. Un autre rejeton de Bhaal l'en empêche. <i>Source : les conteurs de taverne.</i></li>
+      <li><b>1368 CV</b>Sarevok, un rejeton de Bhaal, tente de provoquer une guerre avec l'Amn pour devenir le nouveau Seigneur du meurtre. Un autre rejeton de Bhaal l'en empêche. <i>Source : les conteurs de taverne.</i></li>
       <li><b>1444 CV</b>Un seigneur vampire s'empare d'Elturel. Le prêtre Thavius Kreeg implore de l'aide, le Companion apparaît, le vampire et son armée de morts-vivants sont défaits. <i>Source : le récit d'Elturel, porté par ses pèlerins ; Kreeg s'attribue la venue du Companion.</i></li>
       <li><b>Dans les décennies suivantes</b>Sous Kreeg, Elturel devient le cœur d'une nation sainte, l'Elturgard. <i>Source : les marchands et les bateliers du Chionthar.</i></li>
-      <li><b>Il y a quelques années</b>Ulder Ravengard devient Grand Duc de la Porte de Baldur. <i>Source : la Bouche de Baldur, le journal crié de la ville.</i></li>
-      <li><b>Il y a une décade (dix jours)</b>Le Grand Duc Ravengard part pour Elturel avec une compagnie du Poing Enflammé, en mission diplomatique, à l'invitation de Thavius Kreeg. <i>Source : la Bouche de Baldur.</i></li>
+      <li><b>1482 CV</b>Ulder Ravengard devient Grand Duc de la Porte de Baldur. <i>Source : la Bouche de Baldur, le journal crié de la ville.</i></li>
+      <li><b>Vers le 21 Eleasis 1492 CV (il y a une décade)</b>Le Grand Duc Ravengard part pour Elturel avec une compagnie du Poing Enflammé, en mission diplomatique, à l'invitation de Thavius Kreeg. <i>Source : la Bouche de Baldur.</i></li>
+      <li class="present"><b>Aujourd'hui : 1er Eleint 1492 CV</b>Le début de l'aventure.</li>
     </ol>
   </section>
   </div>
