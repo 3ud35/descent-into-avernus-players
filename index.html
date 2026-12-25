@@ -5,52 +5,87 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Connaissances des aventuriers : Descent into Avernus</title>
 <style>
-  :root{--bg:#f4efe4;--panel:#fbf7ee;--ink:#241d17;--soft:#5b4f42;--rule:#d8ccb4;--accent:#7c1c1c}
-  @media (prefers-color-scheme: dark){:root{--bg:#17130f;--panel:#1f1a15;--ink:#ece3d3;--soft:#b3a68f;--rule:#3a3125;--accent:#c9524a}}
+  :root{--bg:#f4efe4;--panel:#fbf7ee;--ink:#241d17;--soft:#5b4f42;--rule:#d8ccb4;--accent:#7c1c1c;--voile:#efe3cf;--decouvert:#0f6e78;--barre:3.4rem}
+  @media (prefers-color-scheme: dark){:root{--bg:#17130f;--panel:#1f1a15;--ink:#ece3d3;--soft:#b3a68f;--rule:#3a3125;--accent:#e0675e;--voile:#2c241b;--decouvert:#5cc8d4}}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;line-height:1.6;font-size:17px}
-  .wrap{max-width:56rem;margin:0 auto;padding:2rem 1.2rem 4rem}
-  h1{color:var(--accent);font-size:2rem;margin:.2rem 0;text-align:center}
-  .sub{text-align:center;color:var(--soft);font-style:italic;margin-bottom:1.5rem}
-  nav{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:1.5rem}
-  nav a{color:var(--accent);text-decoration:none;border:1px solid var(--rule);background:var(--panel);padding:.3rem .8rem;border-radius:.4rem}
-  section{background:var(--panel);border:1px solid var(--rule);border-radius:.5rem;padding:1rem 1.3rem;margin-bottom:1.2rem}
-  h2{color:var(--accent);margin-top:0;font-size:1.3rem}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;line-height:1.65;font-size:17px}
+  header{text-align:center;padding:1.8rem 1rem .9rem}
+  h1{color:var(--accent);font-size:2rem;line-height:1.2;margin:0}
+  .sub{color:var(--soft);font-style:italic;margin:.3rem auto .9rem;max-width:36rem}
+  .aujourdhui{display:inline-block;margin:0;border:2px solid var(--accent);background:var(--panel);border-radius:2rem;padding:.3rem 1.2rem}
+  .aujourdhui b{color:var(--accent)}
+  .onglets{position:sticky;top:0;z-index:10;height:var(--barre);display:flex;gap:.4rem;justify-content:center;align-items:flex-end;background:var(--bg);border-bottom:2px solid var(--rule)}
+  .onglets button{font:inherit;font-weight:700;cursor:pointer;color:var(--soft);background:none;border:0;border-bottom:3px solid transparent;padding:.55rem 1rem;margin-bottom:-2px}
+  .onglets button:hover{color:var(--ink)}
+  .onglets button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+  .panneau{display:grid;grid-template-columns:14rem minmax(0,46rem);gap:2rem;justify-content:center;align-items:start;padding:1.5rem 1.2rem 4rem}
+  .menu{position:sticky;top:calc(var(--barre) + 1rem);max-height:calc(100vh - var(--barre) - 2rem);overflow:auto}
+  .recherche{width:100%;font:inherit;font-size:.92rem;padding:.4rem .6rem;border:1px solid var(--rule);border-radius:.4rem;background:var(--panel);color:var(--ink);margin-bottom:.7rem}
+  .menu nav{display:flex;flex-direction:column;gap:.1rem}
+  .menu a{color:var(--soft);text-decoration:none;padding:.3rem .7rem;border-left:3px solid var(--rule)}
+  .menu a:hover{color:var(--ink);background:var(--voile)}
+  .menu a.ici{color:var(--accent);border-left-color:var(--accent);background:var(--voile);font-weight:700}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .contenu>p:first-child{margin-top:0}
+  section{background:var(--panel);border:1px solid var(--rule);border-radius:.6rem;padding:1.1rem 1.4rem;margin-bottom:1.2rem;scroll-margin-top:calc(var(--barre) + 1rem)}
+  h2{color:var(--accent);margin:0 0 .6rem;font-size:1.35rem;line-height:1.3}
+  h3{color:var(--accent);font-size:1.08rem;margin:1.2rem 0 .3rem}
+  ul{padding-left:1.2rem;margin:.3rem 0}
+  li{margin:.35rem 0}
   details{border-top:1px solid var(--rule);padding:.5rem 0}
   summary{cursor:pointer;font-weight:700}
   .vide{color:var(--soft);font-style:italic}
-  [hidden]{display:none!important}
-  .aujourdhui{text-align:center;font-size:1.15rem;border:2px solid var(--accent);background:var(--panel);border-radius:.5rem;padding:.5rem;margin:0 auto 1.2rem;max-width:24rem}
-  .aujourdhui b,.tl li.present b{color:var(--accent)}
-  .tl li.present{border:2px solid var(--accent);border-radius:.4rem;padding:.4rem 1rem}
-  .onglets button{font:inherit;font-weight:700;cursor:pointer;color:var(--soft);border:1px solid var(--rule);background:var(--panel);padding:.4rem 1rem;border-radius:.4rem}
-  .onglets button[aria-selected="true"]{color:var(--accent);border-color:var(--accent)}
-  h3{color:var(--accent);font-size:1.08rem;margin:1.1rem 0 .3rem}
-  ul{padding-left:1.2rem;margin:.3rem 0}
   .tl{list-style:none;padding:0;border-left:2px solid var(--rule);margin-left:.3rem}
-  .tl li{padding:0 0 .8rem 1rem}
+  .tl li{position:relative;padding:0 0 .7rem 1.1rem}
+  .tl li::before{content:"";position:absolute;left:-.42rem;top:.5rem;width:.7rem;height:.7rem;border-radius:50%;background:var(--accent)}
   .tl b{display:block;color:var(--accent)}
-  .decouvert,.tl li.decouvert,.tl li.decouvert b{color:#0f6e78}
-  @media (prefers-color-scheme: dark){.decouvert,.tl li.decouvert,.tl li.decouvert b{color:#5cc8d4}}
+  .tl i{display:block;color:var(--soft);font-size:.86rem}
+  .tl li.present{border:2px solid var(--accent);border-radius:.4rem;padding:.5rem 1.1rem}
+  .tl li.present::before{left:-.55rem;top:.9rem}
+  .decouvert,.tl li.decouvert,.tl li.decouvert b{color:var(--decouvert)}
+  .haut{position:fixed;right:1rem;bottom:1rem;width:2.8rem;height:2.8rem;border-radius:50%;border:1px solid var(--rule);background:var(--panel);color:var(--accent);font-size:1.3rem;cursor:pointer}
+  @media (max-width:52rem){
+    .panneau{grid-template-columns:minmax(0,1fr);gap:.8rem;padding:.8rem .8rem 4rem}
+    .menu{top:var(--barre);z-index:9;background:var(--bg);margin:0 -.8rem;padding:.5rem .8rem;max-height:none;border-bottom:1px solid var(--rule)}
+    .recherche{margin-bottom:.4rem}
+    .menu nav{flex-direction:row;overflow-x:auto;gap:.4rem}
+    .menu a{white-space:nowrap;border:1px solid var(--rule);border-radius:2rem;padding:.15rem .8rem}
+    .menu a.ici{border-color:var(--accent)}
+    section{scroll-margin-top:calc(var(--barre) + 7rem);padding:.9rem 1rem}
+    h1{font-size:1.6rem}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
+<header>
   <h1>Connaissances des aventuriers</h1>
   <div class="sub">Baldur's Gate : Descent into Avernus. Le savoir commun d'avant l'aventure, puis ce que le groupe découvre en jeu.</div>
   <p class="aujourdhui">Date en jeu : <b>1er Eleint 1492 CV</b></p>
+</header>
 
-  <nav class="onglets" role="tablist">
-    <button type="button" role="tab" data-onglet="savoir" aria-selected="true">Savoir commun</button>
-    <button type="button" role="tab" data-onglet="journal" aria-selected="false">Journal du groupe</button>
-  </nav>
+<div class="onglets" role="tablist">
+  <button type="button" role="tab" data-onglet="savoir" aria-selected="true">Savoir commun</button>
+  <button type="button" role="tab" data-onglet="journal" aria-selected="false">Journal du groupe</button>
+</div>
 
-  <div id="savoir">
-  <nav><a href="#ville">La Porte de Baldur</a><a href="#pouvoir">Qui gouverne</a><a href="#rue">La rue</a><a href="#dieux">Les dieux</a><a href="#elturel">Elturel</a><a href="#chrono">Chronologie</a></nav>
-
-  <p>Ce que tout habitant de la Porte de Baldur sait avant le début de l'aventure. Ton personnage peut le savoir sans jet de dés, même s'il vient d'ailleurs et n'en a entendu parler qu'en arrivant.</p>
-
-  <section id="ville">
+  <div id="savoir" class="panneau" role="tabpanel">
+    <aside class="menu">
+      <input type="search" class="recherche" placeholder="Rechercher…" aria-label="Rechercher dans cet onglet">
+      <nav aria-label="Sections">
+        <a href="#ville">La Porte de Baldur</a>
+        <a href="#pouvoir">Qui gouverne</a>
+        <a href="#rue">La rue</a>
+        <a href="#dieux">Les dieux</a>
+        <a href="#elturel">Elturel</a>
+        <a href="#chrono">Chronologie</a>
+      </nav>
+    </aside>
+    <main class="contenu">
+      <p>Ce que tout habitant de la Porte de Baldur sait avant le début de l'aventure. Ton personnage peut le savoir sans jet de dés, même s'il vient d'ailleurs et n'en a entendu parler qu'en arrivant.</p>
+      <section id="ville">
     <h2>La Porte de Baldur</h2>
     <ul>
       <li>Grande cité portuaire sur la rive nord d'un méandre du fleuve Chionthar, près de la Côte des Épées. Environ 125 000 habitants, en majorité des humains, mais on y croise toutes sortes de peuples.</li>
@@ -63,8 +98,7 @@
       <li>À l'est, l'Elturgard et le Cormyr voient la ville comme un cloaque sans loi.</li>
     </ul>
   </section>
-
-  <section id="pouvoir">
+      <section id="pouvoir">
     <h2>Qui gouverne et qui fait la loi</h2>
     <h3>Le Conseil des Quatre</h3>
     <p>Trois ducs ou duchesses et un Grand Duc gouvernent depuis la Haute Salle. Le Parlement des Pairs, composé surtout de patriars, leur fait des recommandations. Beaucoup pensent que des votes s'achètent.</p>
@@ -81,8 +115,7 @@
     <h3>La justice</h3>
     <p>Meurtre, vol, agression, chantage et fraude sont lourdement punis, mais un patriar s'en tire bien mieux qu'un roturier. Le Guet et le Poing Enflammé peuvent rendre justice sur-le-champ devant un flagrant délit.</p>
   </section>
-
-  <section id="rue">
+      <section id="rue">
     <h2>La rue</h2>
     <ul>
       <li><strong>Les patriars</strong> : les vieilles familles riches de la Ville haute. Le peuple les trouve hautains et loin de tout.</li>
@@ -92,8 +125,7 @@
       <li><strong>Les Guides de la Porte</strong> : de jeunes porteurs de lanterne qui se louent aux nouveaux venus pour leur montrer la ville.</li>
     </ul>
   </section>
-
-  <section id="dieux">
+      <section id="dieux">
     <h2>Les dieux</h2>
     <p>Chacun prie qui il veut, tant que cela ne trouble ni la paix ni le commerce.</p>
     <ul>
@@ -106,8 +138,7 @@
       <li><strong>Les Trois Morts</strong> (Bane, la tyrannie ; Bhaal, le meurtre ; Myrkul, les os) : leur culte est très mal vu et craint, mais pas interdit tant qu'il respecte les lois.</li>
     </ul>
   </section>
-
-  <section id="elturel">
+      <section id="elturel">
     <h2>Elturel et les Chevaucheurs de l'Enfer</h2>
     <ul>
       <li>Elturel est la capitale d'Elturgard, bien plus en amont sur le Chionthar. On la tient pour un phare de foi, d'ordre et de haute culture, alors que la Porte de Baldur a la réputation d'un nid de vipères.</li>
@@ -117,8 +148,7 @@
       <li>Les chevaliers d'Elturgard s'appellent les Chevaucheurs de l'Enfer : des paladins qui ont juré de défendre leur ville. Selon une légende ancienne, leurs ancêtres sont descendus à cheval dans les Neuf Enfers pour combattre les diables, et la plupart ne sont jamais revenus.</li>
     </ul>
   </section>
-
-  <section id="chrono">
+      <section id="chrono">
     <h2>Chronologie</h2>
     <p>Les grandes dates telles qu'on les raconte. CV : Calendrier des Vaux. <span class="decouvert">Ce que le groupe découvrira en jeu sur le passé sera ajouté ici dans cette couleur.</span></p>
     <ol class="tl">
@@ -134,37 +164,86 @@
       <li class="present"><b>Aujourd'hui : 1er Eleint 1492 CV</b>Le début de l'aventure.</li>
     </ol>
   </section>
+      <p class="vide rien" hidden>Aucun résultat.</p>
+    </main>
   </div>
-
-  <div id="journal">
-  <nav>
-    <a href="#sessions">Sessions</a><a href="#lieux">Lieux</a><a href="#personnages">Personnes rencontrées</a>
-    <a href="#quetes">Quêtes</a><a href="#objets">Objets et indices</a>
-  </nav>
-
-  <section id="sessions">
+  <div id="journal" class="panneau" role="tabpanel">
+    <aside class="menu">
+      <input type="search" class="recherche" placeholder="Rechercher…" aria-label="Rechercher dans cet onglet">
+      <nav aria-label="Sections">
+        <a href="#sessions">Résumés des sessions</a>
+        <a href="#lieux">Lieux</a>
+        <a href="#personnages">Personnes rencontrées</a>
+        <a href="#quetes">Quêtes</a>
+        <a href="#objets">Objets et indices</a>
+      </nav>
+    </aside>
+    <main class="contenu">
+      <section id="sessions">
     <h2>Résumés des sessions</h2>
     <!-- Une balise details par session, la plus récente en premier :
     <details><summary>Session N : titre retenu (date de jeu)</summary> résumé lu par les joueurs : faits accomplis uniquement </details> -->
     <p class="vide">Aucune session jouée pour l'instant.</p>
   </section>
-
-  <section id="lieux"><h2>Lieux</h2><p class="vide">Rien pour l'instant.</p></section>
-  <section id="personnages"><h2>Personnes rencontrées</h2><p class="vide">Rien pour l'instant.</p></section>
-  <section id="quetes"><h2>Quêtes</h2><p class="vide">Rien pour l'instant.</p></section>
-  <section id="objets"><h2>Objets et indices</h2><p class="vide">Rien pour l'instant.</p></section>
+      <section id="lieux"><h2>Lieux</h2><p class="vide">Rien pour l'instant.</p></section>
+      <section id="personnages"><h2>Personnes rencontrées</h2><p class="vide">Rien pour l'instant.</p></section>
+      <section id="quetes"><h2>Quêtes</h2><p class="vide">Rien pour l'instant.</p></section>
+      <section id="objets"><h2>Objets et indices</h2><p class="vide">Rien pour l'instant.</p></section>
+      <p class="vide rien" hidden>Aucun résultat.</p>
+    </main>
   </div>
-</div>
+<button type="button" class="haut" aria-label="Revenir en haut" hidden>↑</button>
 <script>
   var boutons = document.querySelectorAll('[data-onglet]');
+  var panneaux = document.querySelectorAll('.panneau');
   function ouvrir(nom){
-    boutons.forEach(function(b){
-      var actif = b.dataset.onglet === nom;
-      b.setAttribute('aria-selected', actif);
-      document.getElementById(b.dataset.onglet).hidden = !actif;
+    boutons.forEach(function(b){ b.setAttribute('aria-selected', b.dataset.onglet === nom); });
+    panneaux.forEach(function(p){ p.hidden = p.id !== nom; });
+    suivre();
+  }
+  // la section en cours de lecture est mise en évidence dans le menu
+  function suivre(){
+    panneaux.forEach(function(p){
+      if (p.hidden) return;
+      var seuil = window.innerWidth > 832 ? 140 : 230, courante;
+      p.querySelectorAll('section:not([hidden])').forEach(function(s){
+        if (!courante || s.getBoundingClientRect().top <= seuil) courante = s;
+      });
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) {
+        var toutes = p.querySelectorAll('section:not([hidden])'); courante = toutes[toutes.length - 1];
+      }
+      p.querySelectorAll('.menu a').forEach(function(a){
+        var ici = courante && a.getAttribute('href') === '#' + courante.id;
+        if (ici && !a.classList.contains('ici')) a.parentNode.scrollLeft = a.offsetLeft - a.parentNode.offsetLeft - 20;
+        a.classList.toggle('ici', !!ici);
+      });
     });
   }
-  boutons.forEach(function(b){ b.addEventListener('click', function(){ ouvrir(b.dataset.onglet); }); });
+  function plat(t){ return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); }
+  document.querySelectorAll('.recherche').forEach(function(champ){
+    champ.addEventListener('input', function(){
+      var p = champ.closest('.panneau'), q = plat(champ.value.trim()), trouve = false;
+      p.querySelectorAll('section').forEach(function(s){
+        var titre = plat(s.querySelector('h2').textContent).includes(q), n = 0;
+        s.querySelectorAll('li, p, details, h3').forEach(function(e){
+          var ok = !q || titre || plat(e.textContent).includes(q);
+          e.hidden = !ok; if (ok) n++;
+        });
+        s.hidden = !!q && !titre && !n;
+        if (!s.hidden) trouve = true;
+      });
+      p.querySelector('.rien').hidden = trouve;
+    });
+  });
+  boutons.forEach(function(b){ b.addEventListener('click', function(){
+    ouvrir(b.dataset.onglet);
+    var barre = document.querySelector('.onglets');
+    var debut = document.querySelector('header').offsetHeight;
+    if (barre.getBoundingClientRect().top <= 0) window.scrollTo({top: debut, behavior: 'instant'});
+  }); });
+  var haut = document.querySelector('.haut');
+  haut.addEventListener('click', function(){ window.scrollTo(0, 0); });
+  window.addEventListener('scroll', function(){ suivre(); haut.hidden = window.scrollY < 500; }, {passive:true});
   var cible = location.hash && document.getElementById(location.hash.slice(1));
   ouvrir(cible && cible.closest('#journal') ? 'journal' : 'savoir');
   if (cible) cible.scrollIntoView();
